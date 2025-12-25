@@ -1,30 +1,25 @@
-import { BookText, CodeSquare, HomeIcon, UserRound, Linkedin, Twitter, Rss, Twitch, Youtube, Crop, Pencil, Computer, Book, Rocket, Speech } from "lucide-react";
+import { BookText, CodeSquare, HomeIcon, UserRound, Linkedin, Twitter, Facebook, MessageCircle, Speech, Book, Crop, Pencil, Computer, Rocket } from "lucide-react";
 
 export const socialNetworks = [
     {
         id: 1,
-        logo: <Youtube size={30} strokeWidth={1} />,
-        src: "#!",
+        logo: <MessageCircle size={30} strokeWidth={1} />,
+        src: "https://wa.me/573123878521", // WhatsApp
     },
     {
         id: 2,
-        logo: <Linkedin size={30} strokeWidth={1} />,
-        src: "#!",
+        logo: <Twitter size={30} strokeWidth={1} />,
+        src: "https://twitter.com/", // Twitter
     },
     {
         id: 3,
-        logo: <Twitter size={30} strokeWidth={1} />,
-        src: "#!",
+        logo: <Facebook size={30} strokeWidth={1} />,
+        src: "https://facebook.com/", // Facebook
     },
     {
         id: 4,
-        logo: <Rss size={30} strokeWidth={1} />,
-        src: "#!",
-    },
-    {
-        id: 5,
-        logo: <Twitch size={30} strokeWidth={1} />,
-        src: "#!",
+        logo: <Linkedin size={30} strokeWidth={1} />,
+        src: "https://linkedin.com/", // LinkedIn
     },
 ];
 
@@ -32,33 +27,39 @@ export const socialNetworks = [
 export const itemsNavbar = [
     {
         id: 1,
-        title: "Home",
-        icon: <HomeIcon size={25} color="#fff" strokeWidth={1} />,
-        link: "/",
+        title: "Perfil",
+        icon: <UserRound size={25} color="#fff" strokeWidth={1} />,
+        link: "#profile",
     },
     {
         id: 2,
-        title: "User",
-        icon: <UserRound size={25} color="#fff" strokeWidth={1} />,
-        link: "/about-me",
+        title: "Contacto",
+        icon: <Speech size={25} color="#fff" strokeWidth={1} />,
+        link: "#contact",
     },
     {
         id: 3,
-        title: "Book",
+        title: "Educación",
         icon: <BookText size={25} color="#fff" strokeWidth={1} />,
-        link: "/services",
+        link: "#education",
     },
     {
         id: 4,
-        title: "Target",
+        title: "Skills",
         icon: <CodeSquare size={25} color="#fff" strokeWidth={1} />,
-        link: "/portfolio",
+        link: "#skills",
     },
     {
         id: 5,
-        title: "Home",
-        icon: <Speech size={25} color="#fff" strokeWidth={1} />,
-        link: "/testimonials",
+        title: "Experiencia",
+        icon: <HomeIcon size={25} color="#fff" strokeWidth={1} />,
+        link: "#experience",
+    },
+    {
+        id: 6,
+        title: "Idiomas",
+        icon: <Book size={25} color="#fff" strokeWidth={1} />,
+        link: "#languages",
     },
 ];
 
@@ -208,8 +209,8 @@ export const dataPortfolio = [
         image: "/image-8.jpg",
         urlGithub: "#!",
         urlDemo: "#!",
-    }
-];
+        },
+    ];
 
 export const dataTestimonials = [
     {

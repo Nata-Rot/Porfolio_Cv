@@ -1,8 +1,9 @@
+import React from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Urbanist } from "next/font/google";
-import  Navbar from "@/components/navbar";
+import Navbar from "@/components/navbar";
 import Header from "@/components/header";
 
 const geistSans = localFont({
@@ -15,7 +16,7 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   weight: "100 900",
 });
-const urbanist = Urbanist({subsets: ["latin"] });
+const urbanist = Urbanist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "TorreDev Landing Page ✌️",
@@ -30,8 +31,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={urbanist.className}>
-        <Navbar />
-        <Header />
         {children}
       </body>
     </html>

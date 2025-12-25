@@ -2,15 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body{
-  color:#fff;
-  background: #1f1934;
+
+
+
+
+html, body {
+  @apply min-h-screen;
+    background: #f5f6fa;
+    color: #22223b;
 }
 
-main{
-  background: #393a47;
-  height: 100vh;
-  height: 100dvh;
+body.dark, html.dark {
+  background: #181a20;
+  color: #e6e6e6;
+}
+
+main {
+  @apply rounded-xl shadow-lg p-4 md:p-12 mx-auto w-full max-w-5xl min-h-screen;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    color: #22223b;
+}
+html.dark main, body.dark main {
+  background: #20212c;
+  border: 1px solid #2d2e3a;
+  color: #e6e6e6;
+}
+
+
+
+.card {
+  @apply rounded-xl shadow-md p-6 mb-6 transition-all duration-500 ease-in-out;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    color: #22223b;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInCard 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+html.dark .card, body.dark .card {
+  background: #20212c;
+  border: 1px solid #2d2e3a;
+  color: #e6e6e6;
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px 0 rgba(255, 152, 0, 0.18);
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes fadeInCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.section-title {
+  @apply text-2xl md:text-3xl font-extrabold mb-4 tracking-tight transition-all duration-500;
+    color: #ff9800;
+    font-family: 'Montserrat', 'Urbanist', 'Poppins', sans-serif;
+    text-shadow: 0 1px 4px rgba(255,152,0,0.18);
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInTitle 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+html.dark .section-title, body.dark .section-title {
+  color: #ff9800;
+  text-shadow: 0 1px 4px rgba(255,152,0,0.18);
+}
+
+@keyframes fadeInTitle {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  @apply text-2xl md:text-3xl font-extrabold mb-4 tracking-tight;
+  color: #1e293b;
+  font-family: 'Montserrat', 'Urbanist', 'Poppins', sans-serif;
+}
+html.dark .section-title, body.dark .section-title {
+  color: #c7d2fe;
+}
+
+
+.responsive {
+  @apply w-full max-w-5xl mx-auto px-8 md:px-16;
+    color: #22223b;
+}
+html.dark .responsive, body.dark .responsive {
+  color: #e6e6e6;
 }
 
 @layer utilities {
