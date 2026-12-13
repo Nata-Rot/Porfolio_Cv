@@ -1,27 +1,22 @@
 import React from "react";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
 import { Urbanist } from "next/font/google";
-import Navbar from "@/components/navbar";
-import Header from "@/components/header";
+import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
 const urbanist = Urbanist({ subsets: ["latin"] });
 
+const title = "Natali Pacheco | Desarrolladora Full Stack";
+const description =
+  "Portafolio de Natali Pacheco, desarrolladora Full Stack en Bogotá, Colombia: .NET, C#, Angular, React, SQL Server y Azure.";
+
 export const metadata: Metadata = {
-  title: "TorreDev Landing Page ✌️",
-  description: "Landing page made by TorreDev",
+  title,
+  description,
+  openGraph: { title, description, type: "profile", locale: "es_CO" },
 };
+
+// Se ejecuta antes de pintar la página para evitar un destello del tema equivocado.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark");var p=localStorage.getItem("palette");if(p)document.documentElement.dataset.palette=p}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -29,10 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={urbanist.className}>
-        {children}
-      </body>
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className={urbanist.className}>{children}</body>
     </html>
   );
 }

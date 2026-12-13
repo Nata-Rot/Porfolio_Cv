@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio de Natali Pacheco
 
-## Getting Started
+Portafolio web bilingüe (español e inglés) con temas de color y hoja de vida descargable en PDF.
+Hecho con Next.js, React, TypeScript y Tailwind CSS.
 
-First, run the development server:
+## Uso
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # desarrollo en http://localhost:3000
+npm run build   # compila la página y genera los PDF
+npm run start   # sirve la versión compilada
+npm run lint    # revisa el código
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+app/                    Rutas: la página y los PDF (/cv/[color]/[archivo])
+components/
+  layout/               Menú, logo, chat, selector de color y burbuja de scroll
+  sections/             Una por sección de la página, de hero a contact
+  ui/                   Piezas reutilizables: tarjeta, casilla e ilustraciones
+  pdf/                  Diseño de la hoja de vida en PDF
+data/                   Todo el contenido, en los dos idiomas
+lib/                    Funciones de apoyo: fechas y almacenamiento
+public/clientes/        Capturas de los sitios web (1280 × 800)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cambiar el contenido
 
-## Learn More
+La web y los PDF leen los mismos datos, así que cada cosa se edita una sola vez.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Para cambiar | Archivo |
+| --- | --- |
+| Contacto, roles y perfil | `data/profile.ts` |
+| Empleos | `data/jobs.ts` |
+| Empresas y clientes | `data/clients.ts` |
+| Cifras y tarjetas "Cómo te ayudo" | `data/services.ts` |
+| Otras habilidades | `data/skills.ts` |
+| Estudios e idiomas | `data/education.ts` |
+| Títulos y etiquetas | `data/labels.ts` |
+| Colores | `data/palettes.ts` y `app/globals.css` |
