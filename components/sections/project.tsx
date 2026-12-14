@@ -1,13 +1,13 @@
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { MountainIllustration } from "@/components/ui/illustrations";
 import Section from "@/components/ui/section";
 import { headings, project, type Lang } from "@/data";
 
 export default function Project({ lang }: { lang: Lang }) {
   const t = headings[lang];
-  const { name, url, image, text, features } = project;
+  const { name, url, image, text } = project;
   return (
     <Section id="project" title={t.project} illustration={<MountainIllustration />}>
       <a
@@ -20,14 +20,6 @@ export default function Project({ lang }: { lang: Lang }) {
         <span className="flex flex-col items-start justify-center gap-4 p-5 sm:p-8 lg:p-6">
           <span className="text-2xl font-extrabold md:text-3xl">{name}</span>
           <span className="leading-relaxed text-muted">{text[lang]}</span>
-          <span className="flex flex-wrap gap-2">
-            {features.map((feature) => (
-              <span key={feature.en} className="flex items-center gap-2 rounded-full bg-hero px-4 py-2 text-sm font-semibold">
-                <Check size={16} aria-hidden="true" className="shrink-0 text-accent" />
-                {feature[lang]}
-              </span>
-            ))}
-          </span>
           <span className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-page">
             {t.visitSite}
             <ArrowUpRight size={18} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
